@@ -94,18 +94,31 @@
     '<linearGradient id="shade" x1=".76" x2=".08" y1="0" y2=".75"><stop stop-color="#170905" stop-opacity="0"/><stop offset=".62" stop-color="#180c0b" stop-opacity=".49"/><stop offset="1" stop-color="#0c0809" stop-opacity=".94"/></linearGradient>'+
     '</defs>'+ink+'</svg>';
  }
+ // Likes belong to the uploader. Give the viewer the original in another tab.
+ function likeLink(link,x){
+  link.href=source(x);
+  link.target='_blank';link.rel='noopener noreferrer';
+  link.title='Like on YouTube · '+x.title+' by '+x.by+' · Opens the original in a new tab';
+  link.setAttribute('aria-label',link.title);
+  return link;
+ }
  function button(c,x,i,search=false){
   const btn=node('button','entry');
   btn.append(node('span','idx',search?c.n:pad(i+1)));
   const text=node('span');text.append(node('strong','',x.title));
-  if(search||x.by!==c.shows[0].by||c.episode)text.append(node('small','',search?c.name+' · '+x.by:x.by));
+  if(search||x.by!==c.shows[0].by||c.episode)text.append(node('small','',search&&c.name!==x.by?c.name+' · '+x.by:x.by));
   btn.append(text,node('span','time',duration(x.seconds)));
   btn.addEventListener('click',()=>{
    if(search)guide.close();
    if(station!==c||position!==i||!frame)cue(c,i,true);
    reveal();
   });
-  return btn
+  const row=node('div','listing');
+  const like=likeLink(node('a','guide-like'),x);
+  const [thumb,arrow]=el('like-original').querySelectorAll('svg');
+  like.append(thumb.cloneNode(true),node('span','','Like'),arrow.cloneNode(true));
+  row.append(btn,like);
+  return row;
  }
  function reveal(){
   el('screen').scrollIntoView({block:'nearest'});
@@ -166,6 +179,7 @@
   el('play-label').textContent=c.episode?'Play episode':'Play film';
   el('credit').textContent=x.by;el('credit').href='https://www.youtube.com/'+x.handle;
   el('original').href=source(x);
+  likeLink(el('like-original'),x);
   [...el('programmes').querySelectorAll('button')].forEach((b,j)=>b.setAttribute('aria-current',String(i===j)));
   if(save){
    const u=new URL(location.href);u.search='';u.searchParams.set('ch',c.n);

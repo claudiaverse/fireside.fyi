@@ -1,0 +1,28 @@
+/* Fireside uses the Waypost palette after dusk. The guide also reads by daylight. */
+:root {
+  --book: Charter, "Iowan Old Style", Georgia, serif;
+  --paper: #221d17;
+  --ink: #e9e0cb;
+  --wood: #c4a277;
+  --blaze: #d9744f;
+  --trail: #8ca983;
+  --sky: #8fb3c2;
+  --panel: #2b2419;
+  --rule: #4a3f2f;
+  --wash: #c4a2771c;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light) {
+  body.television {
+    --paper: #f4ecd8;
+    --ink: #2e2a24;
+    --wood: #7a5c3e;
+    --blaze: #c1583b;
+    --trail: #5b7553;
+    --sky: #4c6e7a;
+    --panel: #ede3cb;
+    --rule: #c9b99a;
+    --wash: #7a5c3e12;
+    color-scheme:light;
+  }
+}
