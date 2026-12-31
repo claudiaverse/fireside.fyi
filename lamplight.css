@@ -12,17 +12,15 @@
   --wash: #c4a2771c;
   color-scheme:dark;
 }
-@media (prefers-color-scheme:light) {
-  body.television {
-    --paper: #f4ecd8;
-    --ink: #2e2a24;
-    --wood: #7a5c3e;
-    --blaze: #c1583b;
-    --trail: #5b7553;
-    --sky: #4c6e7a;
-    --panel: #ede3cb;
-    --rule: #c9b99a;
-    --wash: #7a5c3e12;
-    color-scheme:light;
-  }
+:root[data-tv-light] body.television {
+  --paper: #f4ecd8;
+  --ink: #2e2a24;
+  --wood: #7a5c3e;
+  --blaze: #c1583b;
+  --trail: #5b7553;
+  --sky: #4c6e7a;
+  --panel: #ede3cb;
+  --rule: #c9b99a;
+  --wash: #7a5c3e12;
+  color-scheme:light;
 }
